@@ -1,0 +1,168 @@
+/*
+ * DeckLab Admin Sidebar Theme
+ * Clean, minimal sidebar with dark active pill styling
+ */
+
+/* ===== Sidebar Styling ===== */
+
+/* Sidebar background - clean white */
+.fi-sidebar {
+    background-color: #ffffff !important;
+    border-right: 1px solid #f1f5f9 !important;
+}
+
+/* Navigation item base styles */
+.fi-sidebar-nav-groups {
+    padding: 0.5rem !important;
+}
+
+/* Navigation items - clean spacing */
+.fi-sidebar-item {
+    margin-bottom: 0.125rem;
+}
+
+.fi-sidebar-item > a,
+.fi-sidebar-item > button {
+    border-radius: 1rem !important;
+    padding: 0.625rem 1rem !important;
+    transition: all 0.2s ease !important;
+    font-weight: 500 !important;
+    font-size: 0.9rem !important;
+    color: #475569 !important;
+}
+
+/* Navigation item hover */
+.fi-sidebar-item > a:hover,
+.fi-sidebar-item > button:hover {
+    background-color: #f8fafc !important;
+    color: #1e293b !important;
+}
+
+/* Active navigation item - dark pill style */
+.fi-sidebar-item.fi-active > a,
+.fi-sidebar-item.fi-active > button {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Active item icon color */
+.fi-sidebar-item.fi-active > a .fi-sidebar-item-icon,
+.fi-sidebar-item.fi-active > button .fi-sidebar-item-icon {
+    color: #ffffff !important;
+}
+
+/* Active item label color */
+.fi-sidebar-item.fi-active > a .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active > button .fi-sidebar-item-label {
+    color: #ffffff !important;
+}
+
+/* Non-active icon color */
+.fi-sidebar-item:not(.fi-active) > a .fi-sidebar-item-icon,
+.fi-sidebar-item:not(.fi-active) > button .fi-sidebar-item-icon {
+    color: #94a3b8 !important;
+}
+
+/* Non-active label */
+.fi-sidebar-item:not(.fi-active) > a .fi-sidebar-item-label,
+.fi-sidebar-item:not(.fi-active) > button .fi-sidebar-item-label {
+    color: #475569 !important;
+    font-weight: 500 !important;
+}
+
+/* ===== Navigation Group (Products Dropdown) ===== */
+
+/* Group header/label styling */
+.fi-sidebar-group > button,
+.fi-sidebar-group-label {
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    color: #475569 !important;
+    padding: 0.625rem 1rem !important;
+    border-radius: 1rem !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer;
+}
+
+.fi-sidebar-group > button:hover {
+    background-color: #f8fafc !important;
+    color: #1e293b !important;
+}
+
+/* Group icon */
+.fi-sidebar-group > button .fi-sidebar-group-icon {
+    color: #94a3b8 !important;
+}
+
+/* Group collapse/chevron icon */
+.fi-sidebar-group > button .fi-sidebar-group-collapse-button {
+    color: #94a3b8 !important;
+    transition: transform 0.2s ease !important;
+}
+
+/* Group children items - indented */
+.fi-sidebar-group-items {
+    padding-left: 0.5rem !important;
+}
+
+/* Group children items styling */
+.fi-sidebar-group-items .fi-sidebar-item > a,
+.fi-sidebar-group-items .fi-sidebar-item > button {
+    font-size: 0.85rem !important;
+    padding: 0.5rem 1rem !important;
+}
+
+/* ===== Brand / Header Styling ===== */
+
+/* Sidebar header with logo */
+.fi-sidebar-header {
+    padding: 1.25rem 1rem !important;
+    border-bottom: none !important;
+}
+
+/* Brand text styling */
+.fi-sidebar-header a {
+    font-weight: 700 !important;
+    font-size: 1.25rem !important;
+    color: #0f172a !important;
+    letter-spacing: -0.025em !important;
+}
+
+/* ===== Separator between brand and nav ===== */
+.fi-sidebar-nav {
+    padding-top: 0.5rem !important;
+}
+
+/* ===== Remove unnecessary visual noise ===== */
+.fi-sidebar-item-grouped-border {
+    display: none !important;
+}
+
+/* Badge styling refinement */
+.fi-sidebar-item .fi-badge {
+    background-color: #f1f5f9 !important;
+    color: #475569 !important;
+    font-size: 0.7rem !important;
+}
+
+/* ===== Topbar refinement ===== */
+.fi-topbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+/* ===== Scrollbar styling ===== */
+.fi-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.fi-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.fi-sidebar::-webkit-scrollbar-thumb {
+    background-color: #e2e8f0;
+    border-radius: 4px;
+}

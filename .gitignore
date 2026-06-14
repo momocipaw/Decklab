@@ -22,3 +22,18 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Database (SQLite)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+decklab_db
+
+# Storage uploads (user-generated content)
+/storage/app/public/*
+!/storage/app/public/.gitkeep
+
+# Filament published assets (re-publishable)
+/public/fonts/filament/
+/public/css/filament/
+/public/js/filament/

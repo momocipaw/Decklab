@@ -1,0 +1,14 @@
+<svg width="58" height="59" viewBox="0 0 58 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="2.5" y="2.5" width="14.9153" height="14.9162" rx="3" stroke="black" stroke-width="5"/>
+<rect x="39.7881" y="2.5" width="14.9153" height="14.9162" rx="3" stroke="black" stroke-width="5"/>
+<ellipse cx="4.36442" cy="28.6034" rx="2.79661" ry="2.7968" fill="black"/>
+<ellipse cx="54.2373" cy="28.1373" rx="2.33051" ry="2.33066" fill="black"/>
+<ellipse cx="51.4407" cy="51.444" rx="4.19492" ry="4.19519" fill="black"/>
+<ellipse cx="28.6017" cy="4.36454" rx="2.79661" ry="2.7968" fill="black"/>
+<rect x="2.5" y="39.7906" width="14.9153" height="14.9162" rx="3" stroke="black" stroke-width="5"/>
+<line x1="44.7627" y1="28.3237" x2="40.4408" y2="28.3533" stroke="black" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="29.0678" cy="54.2371" rx="2.33066" ry="2.33051" transform="rotate(-90 29.0678 54.2371)" fill="black"/>
+<line x1="28.887" y1="44.7488" x2="28.887" y2="40.4261" stroke="black" stroke-width="5" stroke-linecap="round"/>
+<path d="M39.7881 55.6392V42.7229C39.7881 41.6184 40.6836 40.7229 41.7881 40.7229H54.7034" stroke="black" stroke-width="5" stroke-linecap="round"/>
+<path d="M28.6017 12.7549L28.6017 26.6034C28.6017 27.708 27.7063 28.6034 26.6017 28.6034H12.7542" stroke="black" stroke-width="5" stroke-linecap="round"/>
+</svg>

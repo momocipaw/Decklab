@@ -1,59 +1,97 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DeckLab — Custom Skateboard Builder
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> A full-stack web application for building custom skateboards, piece by piece.
 
-## About Laravel
+DeckLab lets you design your ideal skateboard setup by selecting and customizing individual components — decks, wheels, trucks, and griptape — with a real-time 3D preview powered by Three.js.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **3D Deck Customizer** — Real-time preview with color, texture, image upload, and text engraving via Three.js
+- **Component Selection** — Browse and configure decks, wheels, trucks, and griptape with specs and pricing
+- **Shopping Cart & Orders** — Full cart system with order tracking
+- **Customer Accounts** — Registration, login, profile, and order history
+- **Showcase Gallery** — Community design gallery with likes and upload system
+- **Admin Panel** — Filament-powered dashboard for product, order, and showcase management
+- **TWK Everett Typography** — Custom self-hosted font for a premium look
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Tech Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Layer | Technology |
+|---|---|
+| Backend | Laravel 11 (PHP) |
+| Frontend | Blade, TailwindCSS, Vanilla JS |
+| 3D Engine | Three.js |
+| Admin Panel | Filament v3 |
+| Database | SQLite |
+| Build Tool | Vite |
+| Font | TWK Everett (Light & Regular) |
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Local Setup
 
-### Premium Partners
+```bash
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/Web_decklab.git
+cd Web_decklab
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 2. Install PHP dependencies
+composer install
 
-## Contributing
+# 3. Install Node dependencies
+npm install
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 4. Setup environment
+cp .env.example .env
+php artisan key:generate
 
-## Code of Conduct
+# 5. Run migrations & seeders
+php artisan migrate --seed
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 6. Link storage
+php artisan storage:link
 
-## Security Vulnerabilities
+# 7. Start development servers
+npm run dev
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Then visit `http://127.0.0.1:8000`
+
+---
+
+## Screenshots
+
+> Landing page, 3D deck customizer, component selection, and admin dashboard.
+
+---
+
+## Project Structure
+
+```
+Web_decklab/
+├── app/
+│   ├── Filament/          # Admin panel resources
+│   ├── Http/Controllers/  # Route controllers
+│   └── Models/            # Eloquent models
+├── public/
+│   ├── fonts/             # TWK Everett font files
+│   ├── images/            # Product & showcase images
+│   └── models/            # 3D model assets
+├── resources/
+│   ├── css/               # TailwindCSS + custom styles
+│   ├── js/                # Three.js customizers
+│   └── views/             # Blade templates
+└── database/
+    └── migrations/        # Database schema
+```
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is for portfolio and educational purposes.
