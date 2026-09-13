@@ -15,4 +15,5 @@ class Dashboard extends BaseDashboard
     protected static ?string $title = 'Overview';
 
     protected static ?int $navigationSort = -2;
+
 }

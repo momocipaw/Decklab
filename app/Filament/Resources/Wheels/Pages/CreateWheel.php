@@ -8,4 +8,9 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateWheel extends CreateRecord
 {
     protected static string $resource = WheelResource::class;
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

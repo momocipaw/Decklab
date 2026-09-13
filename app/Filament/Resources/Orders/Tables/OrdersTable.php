@@ -14,6 +14,7 @@ class OrdersTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn ($query) => $query->withCount('items'))
             ->columns([
                 TextColumn::make('order_number')
                     ->searchable()
@@ -32,6 +33,13 @@ class OrdersTable
                 TextColumn::make('customer_phone')
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
+
+                TextColumn::make('items_count')
+                    ->label('Total Item')
+                    ->badge()
+                    ->color('gray')
+                    ->formatStateUsing(fn ($state) => $state . ' item' . ($state != 1 ? 's' : ''))
+                    ->sortable(),
 
                 TextColumn::make('status')
                     ->badge()

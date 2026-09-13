@@ -11,6 +11,9 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\CustomerAuthController;
 use App\Http\Controllers\CustomerAccountController;
 use App\Http\Controllers\ShowcaseController;
+use App\Http\Controllers\ShippingController;
+use App\Http\Controllers\ComplaintController;
+use App\Http\Controllers\AdminDesignImageController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -62,6 +65,11 @@ Route::get('/showcase', [ShowcaseController::class, 'index'])->name('showcase');
 Route::post('/showcase/upload', [ShowcaseController::class, 'store'])->name('showcase.store');
 Route::post('/showcase/{id}/like', [ShowcaseController::class, 'toggleLike'])->name('showcase.like');
 
+// Shipping / Ongkir (RajaOngkir)
+Route::get('/shipping/provinces', [ShippingController::class, 'provinces'])->name('shipping.provinces');
+Route::get('/shipping/cities', [ShippingController::class, 'cities'])->name('shipping.cities');
+Route::post('/shipping/cost', [ShippingController::class, 'cost'])->name('shipping.cost');
+
 /*
 |--------------------------------------------------------------------------
 | Customer Auth Routes
@@ -84,6 +92,12 @@ Route::middleware('auth:customer')->group(function () {
     Route::get('/account/orders', [CustomerAccountController::class, 'orders'])->name('customer.orders');
     Route::get('/account/profile', [CustomerAccountController::class, 'profile'])->name('customer.profile');
     Route::put('/account/profile', [CustomerAccountController::class, 'updateProfile'])->name('customer.profile.update');
+
+    // After-sales: Complaints
+    Route::get('/account/complaints', [ComplaintController::class, 'index'])->name('customer.complaints');
+    Route::get('/account/complaints/create', [ComplaintController::class, 'create'])->name('customer.complaints.create');
+    Route::post('/account/complaints', [ComplaintController::class, 'store'])->name('customer.complaints.store');
+    Route::get('/account/complaints/{id}', [ComplaintController::class, 'show'])->name('customer.complaints.show');
 });
 
 /*
@@ -101,3 +115,8 @@ Route::post('/logout', function () {
     request()->session()->regenerateToken();
     return redirect('/');
 })->name('logout')->middleware('auth');
+
+// Admin: Download customer design images (auth-protected)
+Route::get('/admin/design-image/download', [AdminDesignImageController::class, 'download'])
+    ->name('admin.design-image.download')
+    ->middleware('auth');

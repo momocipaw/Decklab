@@ -55,14 +55,18 @@
         </div>
 
         {{-- Quick Nav --}}
-        <div class="flex gap-3 mb-6">
+        <div class="flex gap-3 mb-6 overflow-x-auto pb-1">
             <a href="{{ route('customer.orders') }}"
-               class="px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-full border border-gray-300 hover:border-black transition-colors">
+               class="px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-full border border-gray-300 hover:border-black transition-colors whitespace-nowrap">
                 Pesanan
             </a>
             <a href="{{ route('customer.profile') }}"
-               class="px-4 py-2 bg-black text-white text-sm font-medium rounded-full">
+               class="px-4 py-2 bg-black text-white text-sm font-medium rounded-full whitespace-nowrap">
                 Profil
+            </a>
+            <a href="{{ route('customer.complaints') }}"
+               class="px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-full border border-gray-300 hover:border-black transition-colors whitespace-nowrap">
+                Komplain
             </a>
         </div>
 

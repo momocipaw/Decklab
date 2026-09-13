@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\RajaOngkirService;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -45,10 +46,14 @@ class CartController extends Controller
         });
 
         $subtotal = $cartItems->sum('total_price');
-        $shipping = 25000;
-        $total = $subtotal + $shipping;
 
-        return view('layouts.cart', compact('cartItems', 'subtotal', 'shipping', 'total'));
+        // Berat total untuk kalkulasi ongkir (gram)
+        $totalWeight = RajaOngkirService::calculateWeight(session()->get('cart', []));
+
+        // Daftar kurir yang tersedia
+        $availableCouriers = config('rajaongkir.couriers', ['jne' => 'JNE']);
+
+        return view('layouts.cart', compact('cartItems', 'subtotal', 'totalWeight', 'availableCouriers'));
     }
 
     /**
@@ -81,13 +86,22 @@ class CartController extends Controller
     /**
      * Remove item from cart
      */
-    public function remove($cartItemIndex)
+    public function remove(Request $request, $cartItemIndex)
     {
         $cart = $this->getCart();
 
         if (isset($cart[$cartItemIndex])) {
             unset($cart[$cartItemIndex]);
-            $this->saveCart(array_values($cart)); // re-index
+            $cart = array_values($cart);
+            $this->saveCart($cart); // re-index
+        }
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'cart_count' => count($cart),
+                'message' => 'Item dihapus dari keranjang.'
+            ]);
         }
 
         return back()->with('success', 'Item dihapus dari keranjang.');

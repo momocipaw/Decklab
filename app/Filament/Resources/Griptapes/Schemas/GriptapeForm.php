@@ -29,6 +29,7 @@ class GriptapeForm
 
                         Toggle::make('is_active')
                             ->label('Aktif (Tampilkan di Storefront)')
+                            ->helperText('Nonaktifkan jika stok habis atau produk dihentikan')
                             ->default(true)
                             ->columnSpanFull(),
                     ]),

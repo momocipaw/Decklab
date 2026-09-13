@@ -22,7 +22,12 @@ class ShowcaseResource extends Resource
 
     protected static ?string $navigationLabel = 'Showcase';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 1;
+
+    public static function getNavigationGroup(): ?string
+    {
+        return 'Layanan & Sistem';
+    }
 
 
     public static function form(Schema $schema): Schema

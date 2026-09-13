@@ -18,15 +18,23 @@ class ProductionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWrench;
 
-    protected static ?string $navigationLabel = 'Productions';
+    protected static ?string $navigationLabel = 'Produksi';
 
-    protected static ?string $pluralModelLabel = 'Productions';
+    protected static ?string $pluralModelLabel = 'Produksi';
 
-    protected static ?string $modelLabel = 'Production';
+    protected static ?string $modelLabel = 'Produksi';
 
     protected static ?string $slug = 'productions';
 
-    protected static ?int $navigationSort = 3;
+    public static function getNavigationGroup(): ?string
+    {
+        return 'Penjualan & Produksi';
+    }
+
+    public static function getNavigationSort(): ?int
+    {
+        return 2;
+    }
 
     public static function table(Table $table): Table
     {

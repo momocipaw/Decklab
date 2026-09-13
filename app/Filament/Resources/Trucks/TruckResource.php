@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Trucks;
 
+use App\Filament\Resources\Trucks\Pages\CreateTruck;
 use App\Filament\Resources\Trucks\Pages\EditTruck;
 use App\Filament\Resources\Trucks\Pages\ListTrucks;
 use App\Filament\Resources\Trucks\Schemas\TruckForm;
@@ -17,7 +18,7 @@ class TruckResource extends Resource
 {
     protected static ?string $model = Truck::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWrenchScrewdriver;
+    protected static string|BackedEnum|null $navigationIcon = null;
 
     protected static ?string $navigationLabel = 'Trucks';
 
@@ -25,7 +26,7 @@ class TruckResource extends Resource
 
     public static function getNavigationGroup(): ?string
     {
-        return 'Products';
+        return 'Produk';
     }
 
     public static function form(Schema $schema): Schema
@@ -48,8 +49,9 @@ class TruckResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => ListTrucks::route('/'),
-            'edit'  => EditTruck::route('/{record}/edit'),
+            'index'  => ListTrucks::route('/'),
+            'create' => CreateTruck::route('/create'),
+            'edit'   => EditTruck::route('/{record}/edit'),
         ];
     }
 }

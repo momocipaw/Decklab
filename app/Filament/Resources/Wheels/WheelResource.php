@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Wheels;
 
+use App\Filament\Resources\Wheels\Pages\CreateWheel;
 use App\Filament\Resources\Wheels\Pages\EditWheel;
 use App\Filament\Resources\Wheels\Pages\ListWheels;
 use App\Filament\Resources\Wheels\Schemas\WheelForm;
@@ -17,7 +18,7 @@ class WheelResource extends Resource
 {
     protected static ?string $model = Wheel::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCircleStack;
+    protected static string|BackedEnum|null $navigationIcon = null;
 
     protected static ?string $navigationLabel = 'Wheels';
 
@@ -25,7 +26,7 @@ class WheelResource extends Resource
 
     public static function getNavigationGroup(): ?string
     {
-        return 'Products';
+        return 'Produk';
     }
 
     public static function form(Schema $schema): Schema
@@ -48,8 +49,9 @@ class WheelResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => ListWheels::route('/'),
-            'edit'  => EditWheel::route('/{record}/edit'),
+            'index'  => ListWheels::route('/'),
+            'create' => CreateWheel::route('/create'),
+            'edit'   => EditWheel::route('/{record}/edit'),
         ];
     }
 }

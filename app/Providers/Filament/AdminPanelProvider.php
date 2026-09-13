@@ -38,7 +38,23 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationGroups([
                 NavigationGroup::make()
-                    ->label('Products')
+                    ->label('Penjualan & Produksi')
+                    ->collapsible()
+                    ->collapsed(false),
+                NavigationGroup::make()
+                    ->label('Produk')
+                    ->collapsible()
+                    ->collapsed(false),
+                NavigationGroup::make()
+                    ->label('Pembelian')
+                    ->collapsible()
+                    ->collapsed(false),
+                NavigationGroup::make()
+                    ->label('Laporan')
+                    ->collapsible()
+                    ->collapsed(false),
+                NavigationGroup::make()
+                    ->label('Layanan & Sistem')
                     ->collapsible()
                     ->collapsed(false),
             ])
@@ -47,10 +63,6 @@ class AdminPanelProvider extends PanelProvider
             ->pages([])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([])
-            ->renderHook(
-                PanelsRenderHook::HEAD_END,
-                fn (): HtmlString => new HtmlString('<link rel="stylesheet" href="' . asset('css/filament-admin-theme.css') . '">'),
-            )
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

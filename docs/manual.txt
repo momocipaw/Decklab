@@ -1,0 +1,612 @@
+================================================================================
+                         MANUAL PROGRAM - DECKLAB
+                         Versi 1.0 | Platform: Web (Laravel)
+================================================================================
+
+DeckLab adalah platform e-commerce berbasis web untuk pembelian dan kustomisasi
+perlengkapan skateboard. Pengguna dapat memilih, mengkustomisasi, lalu memesan
+komponen skateboard secara online tanpa perlu login terlebih dahulu.
+
+================================================================================
+DAFTAR ISI
+================================================================================
+  A. GAMBARAN UMUM
+  B. AKSES APLIKASI
+  C. PANDUAN PENGGUNA (CUSTOMER)
+     C1. Halaman Utama
+     C2. Akun Customer (Daftar & Login)
+     C3. Memilih Produk
+     C4. Kustomisasi Produk
+     C5. Keranjang Belanja
+     C6. Checkout & Pembayaran
+     C7. Pelacakan Pesanan
+     C8. Showcase
+     C9. Pengajuan Komplain
+  D. PANDUAN ADMIN
+     D1. Login Admin
+     D2. Kelola Pesanan
+     D3. Manajemen Produksi
+     D4. Manajemen Pembelian Bahan
+     D5. Laporan Keuangan
+     D6. Master Data Produk
+     D7. Moderasi Showcase
+     D8. Penanganan Komplain
+  E. REFERENSI
+     E1. Status Pesanan
+     E2. Informasi Rekening Bank
+
+================================================================================
+A. GAMBARAN UMUM
+================================================================================
+
+Produk yang tersedia di DeckLab:
+
+  - Deck (Papan)   : Kustomisasi warna, gambar, teks, dan efek permukaan
+  - Wheels (Roda)  : Pilih warna dan desain roda skateboard
+  - Trucks (Axle)  : Pilih jenis truck (Standard, Hollow, Titanium)
+  - Griptape       : Kustomisasi warna dan gambar griptape
+
+Fitur utama aplikasi:
+  - Kustomisasi produk secara visual (warna, gambar, teks, efek)
+  - Keranjang belanja berbasis sesi (tidak perlu login)
+  - Kalkulasi ongkos kirim real-time via RajaOngkir
+  - Pembayaran via transfer bank (Mandiri, BCA, BRI)
+  - Upload bukti pembayaran secara online
+  - Pelacakan status pesanan dengan nomor order
+  - Galeri showcase desain komunitas
+  - Sistem komplain pasca pembelian
+  - Panel admin lengkap (Filament) untuk manajemen
+
+================================================================================
+B. AKSES APLIKASI
+================================================================================
+
+URL saat pengembangan lokal: http://127.0.0.1:8000
+
+  Halaman                  | URL
+  -------------------------|------------------------------------
+  Beranda                  | /
+  Showcase                 | /showcase
+  Login / Daftar Customer  | /account/login
+  Keranjang Belanja        | /cart
+  Admin Panel              | /admin
+  Riwayat Pesanan Customer | /account/orders
+  Profil Customer          | /account/profile
+  Komplain Customer        | /account/complaints
+
+================================================================================
+C. PANDUAN PENGGUNA (CUSTOMER)
+================================================================================
+
+--------------------------------------------------------------------------------
+C1. HALAMAN UTAMA (LANDING PAGE)
+--------------------------------------------------------------------------------
+
+Halaman utama (/) menampilkan:
+  - Jumlah produk aktif per kategori (deck, roda, truck, griptape)
+  - Navigasi ke semua kategori produk
+  - Tombol masuk ke halaman Showcase
+
+Dari halaman utama, pengguna dapat langsung memilih kategori produk yang
+ingin dibeli atau dikustomisasi.
+
+--------------------------------------------------------------------------------
+C2. AKUN CUSTOMER
+--------------------------------------------------------------------------------
+
+CATATAN: Login TIDAK wajib untuk berbelanja. Akun diperlukan hanya untuk
+         melihat riwayat pesanan dan mengajukan komplain.
+
+[ DAFTAR AKUN BARU ]
+  URL: /account/register
+
+  Langkah:
+  1. Isi nama lengkap
+  2. Isi alamat email aktif (satu email = satu akun)
+  3. Isi nomor HP (opsional)
+  4. Buat password minimal 8 karakter
+  5. Konfirmasi password (isi ulang password yang sama)
+  6. Klik tombol "Daftar"
+  => Akun langsung aktif, diarahkan ke beranda
+
+[ LOGIN ]
+  URL: /account/login
+
+  - Sistem menggunakan auto-detect: satu halaman untuk customer dan admin
+  - Masukkan email dan password, lalu klik "Login"
+  - Jika akun adalah ADMIN  -> diarahkan ke /admin
+  - Jika akun adalah CUSTOMER -> diarahkan ke beranda
+  - Jika email/password salah -> muncul pesan error
+
+[ EDIT PROFIL ]
+  URL: /account/profile (harus login)
+
+  - Ubah nama lengkap, email, dan nomor telepon
+  - Klik "Simpan" untuk menyimpan perubahan
+
+[ LOGOUT ]
+  - Klik tombol Logout di navigasi
+  - Sesi akan dihapus dan diarahkan ke beranda
+
+--------------------------------------------------------------------------------
+C3. MEMILIH PRODUK
+--------------------------------------------------------------------------------
+
+Alur pemilihan produk:
+  Beranda -> Halaman Selection -> Halaman Kustomisasi -> Keranjang
+
+[ DECK (PAPAN) ]
+  1. Buka /deck-selection
+  2. Pilih jenis/ukuran deck yang tersedia
+  3. Klik deck pilihan -> masuk ke halaman kustomisasi (/decks)
+  4. Kustomisasi sesuai keinginan
+  5. Klik "Tambah ke Keranjang"
+
+[ WHEELS (RODA) ]
+  1. Buka /wheels-selection
+  2. Pilih produk roda yang tersedia
+  3. Masuk ke halaman kustomisasi (/wheels)
+  4. Pilih warna dan atur kustomisasi
+  5. Klik "Tambah ke Keranjang"
+
+[ TRUCKS (AXLE) ]
+  Truck tersedia dalam 3 varian, tidak ada kustomisasi visual:
+    - Standard  -> /standard
+    - Hollow    -> /hollow
+    - Titanium  -> /titanium
+
+  1. Buka /trucks-selection
+  2. Pilih tipe truck yang diinginkan
+  3. Atur jumlah (quantity)
+  4. Klik "Tambah ke Keranjang"
+
+[ GRIPTAPE ]
+  1. Buka /griptape-selection
+  2. Pilih produk griptape
+  3. Masuk ke halaman kustomisasi (/griptape)
+  4. Kustomisasi warna dan gambar
+  5. Klik "Tambah ke Keranjang"
+
+--------------------------------------------------------------------------------
+C4. KUSTOMISASI PRODUK
+--------------------------------------------------------------------------------
+
+Halaman kustomisasi tersedia untuk Deck, Wheels, dan Griptape.
+
+[ OPSI KUSTOMISASI ]
+
+  1. WARNA DASAR
+     - Pilih warna latar belakang dari palet warna yang tersedia
+     - Klik warna yang diinginkan
+
+  2. UPLOAD GAMBAR
+     - Klik area upload untuk memilih file dari komputer
+     - Format yang didukung: JPG, JPEG, PNG
+     - Setelah upload, atur:
+       * Offset X  : posisi gambar secara horizontal
+       * Offset Y  : posisi gambar secara vertikal
+       * Scale     : ukuran/zoom gambar
+       * Rotation  : rotasi gambar (derajat)
+       * Repeat    : centang untuk mengulang gambar memenuhi seluruh permukaan
+
+  3. TEKS CUSTOM
+     - Ketik teks yang ingin ditambahkan ke produk
+     - Atur ukuran font dan warna teks
+
+  4. EFEK PERMUKAAN
+     - Matte   : permukaan datar, tidak mengkilap -> GRATIS
+     - Glossy  : permukaan mengkilap seperti plastik -> ada biaya tambahan
+     - Metallic: efek kilap seperti logam -> ada biaya tambahan
+
+  Catatan: Harga efek Glossy dan Metallic akan ditambahkan ke harga produk
+           secara otomatis saat ditambah ke keranjang.
+
+--------------------------------------------------------------------------------
+C5. KERANJANG BELANJA
+--------------------------------------------------------------------------------
+
+  URL: /cart
+
+  Fitur di halaman keranjang:
+  - Lihat semua item yang sudah ditambahkan (nama, kustomisasi, harga, qty)
+  - Ubah jumlah (quantity) setiap item
+  - Hapus item dari keranjang
+  - Lihat subtotal harga (belum termasuk ongkir)
+  - Tombol "Checkout" untuk melanjutkan pemesanan
+
+  PERHATIAN: Keranjang berbasis sesi browser. Isi keranjang akan hilang
+             jika sesi browser berakhir atau tab ditutup terlalu lama.
+             Keranjang otomatis kosong setelah checkout berhasil.
+
+--------------------------------------------------------------------------------
+C6. CHECKOUT & PEMBAYARAN
+--------------------------------------------------------------------------------
+
+[ PROSES CHECKOUT ]
+
+  Setelah klik tombol Checkout dari halaman keranjang:
+
+  1. ISI DATA PEMESAN
+     - Nama lengkap pemesan
+     - Email aktif (invoice akan dikirim ke sini)
+     - Nomor HP yang bisa dihubungi
+
+  2. ISI ALAMAT PENGIRIMAN
+     - Alamat lengkap (jalan, nomor rumah, RT/RW, kelurahan, kecamatan)
+     - Pilih Provinsi tujuan
+     - Pilih Kota/Kabupaten tujuan
+
+  3. PILIH KURIR & LAYANAN
+     - Pilih kurir (JNE, TIKI, POS, dll.)
+     - Pilih layanan (REG, OKE, YES, dll.)
+     - Ongkos kirim dihitung otomatis berdasarkan berat total dan kota tujuan
+     - Estimasi waktu pengiriman (ETD) akan ditampilkan
+
+  4. PILIH BANK TUJUAN TRANSFER
+     - Mandiri
+     - BCA
+     - BRI
+
+  5. CATATAN PENGIRIMAN (opsional)
+     - Instruksi khusus untuk kurir atau penerima
+
+  6. Klik "Buat Pesanan"
+     => Sistem membuat nomor pesanan (format: DL-YYYYMMDD-XXXX)
+     => Email invoice otomatis dikirim ke alamat email pemesan
+     => Diarahkan ke halaman konfirmasi pesanan
+
+[ HALAMAN KONFIRMASI PESANAN ]
+
+  URL: /order/{nomor-pesanan}/confirmation
+
+  Di halaman ini:
+  - Lihat ringkasan pesanan dan total yang harus dibayar
+  - Lihat nomor rekening tujuan transfer sesuai bank yang dipilih
+  - Form upload bukti pembayaran
+
+[ CARA UPLOAD BUKTI PEMBAYARAN ]
+
+  1. Lakukan transfer ke rekening yang tertera sebesar total pesanan
+  2. Foto atau screenshot bukti transfer (struk ATM / mobile banking)
+  3. Di halaman konfirmasi, isi form:
+     - Pilih file bukti pembayaran (JPG/PNG, maksimal 2MB)
+     - Nama bank pengirim
+     - Nama pemilik rekening pengirim
+  4. Klik "Upload Bukti Bayar"
+  => Status pesanan berubah dan menunggu konfirmasi dari admin
+
+--------------------------------------------------------------------------------
+C7. PELACAKAN PESANAN
+--------------------------------------------------------------------------------
+
+  [ CEK STATUS PESANAN ]
+  URL: /order/{nomor-pesanan}/status
+
+  Tampilkan:
+  - Status pesanan saat ini
+  - Detail item yang dipesan
+  - Informasi pembayaran
+  - Informasi pengiriman
+
+  [ RIWAYAT PESANAN (HARUS LOGIN) ]
+  URL: /account/orders
+
+  Menampilkan semua pesanan yang pernah dibuat oleh akun customer yang
+  sedang login, diurutkan dari yang terbaru.
+
+  [ ALUR STATUS PESANAN ]
+  Pending             -> Pesanan dibuat, menunggu pembayaran
+  Pending (paid)      -> Bukti bayar diupload, menunggu konfirmasi admin
+  Confirmed           -> Pembayaran dikonfirmasi, siap diproduksi
+  In Production       -> Proses produksi berjalan
+  Quality Check       -> Pemeriksaan kualitas produk
+  Packing             -> Pengemasan produk
+  Shipped             -> Diserahkan ke kurir pengiriman
+  Delivered           -> Pesanan telah diterima
+  Cancelled           -> Pesanan dibatalkan
+
+--------------------------------------------------------------------------------
+C8. SHOWCASE
+--------------------------------------------------------------------------------
+
+  URL: /showcase
+
+  [ MELIHAT SHOWCASE ]
+  - Galeri menampilkan semua desain yang sudah disetujui admin
+  - Setiap desain memiliki: judul, nama pengirim, deskripsi, jumlah like
+  - Klik tombol hati (like) untuk memberi apresiasi
+  - Klik lagi untuk membatalkan like (unlike)
+
+  [ UPLOAD DESAIN KE SHOWCASE ]
+  1. Klik tombol upload/tambah desain di halaman showcase
+  2. Isi judul desain (wajib, maks. 100 karakter)
+  3. Upload foto desain (wajib, JPG/PNG, maks. 2MB)
+  4. Isi nama Anda jika belum login (wajib untuk tamu)
+     - Customer yang sudah login tidak perlu mengisi ini
+  5. Tulis deskripsi (opsional, maks. 500 karakter)
+  6. Klik "Upload"
+
+  => Desain masuk antrian persetujuan admin
+  => Setelah disetujui, desain akan tampil di galeri publik
+
+--------------------------------------------------------------------------------
+C9. PENGAJUAN KOMPLAIN
+--------------------------------------------------------------------------------
+
+  SYARAT: Harus login sebagai customer
+
+  URL: /account/complaints/create
+
+  [ CARA MENGAJUKAN KOMPLAIN ]
+  1. Buka halaman buat komplain
+  2. Pilih nomor pesanan terkait (opsional)
+     - Hanya pesanan dengan status tertentu yang bisa dipilih
+       (shipped, delivered, in_production, quality_check, packing, confirmed)
+  3. Isi subjek komplain (wajib, maks. 255 karakter)
+  4. Tulis pesan detail (wajib, 20-5000 karakter)
+     - Jelaskan masalah dengan lengkap dan jelas
+  5. Klik "Kirim Komplain"
+  => Komplain dikirim ke admin dengan status OPEN
+
+  [ PANTAU STATUS KOMPLAIN ]
+  URL: /account/complaints
+
+  Lihat semua komplain yang pernah diajukan beserta status penanganannya.
+
+================================================================================
+D. PANDUAN ADMIN
+================================================================================
+
+--------------------------------------------------------------------------------
+D1. LOGIN ADMIN
+--------------------------------------------------------------------------------
+
+  URL Login: /account/login (sama dengan customer)
+
+  - Masukkan email dan password akun admin
+  - Sistem otomatis mendeteksi sebagai admin
+  - Diarahkan ke panel admin: /admin
+
+  Akun admin dikelola terpisah dari akun customer.
+  Untuk membuat akun admin baru, hubungi developer atau buat langsung
+  melalui menu Users di panel admin.
+
+--------------------------------------------------------------------------------
+D2. KELOLA PESANAN (ADMIN)
+--------------------------------------------------------------------------------
+
+  Menu: Admin Panel -> Orders
+
+  [ YANG DAPAT DILAKUKAN ]
+  - Lihat semua pesanan masuk (filter berdasarkan status, tanggal, dll.)
+  - Lihat detail pesanan: item, kustomisasi, data customer, alamat
+  - Ubah status pesanan
+  - Verifikasi bukti pembayaran yang diupload customer
+  - Download file desain gambar customer
+  - Batalkan pesanan
+
+  [ ALUR PROSES PESANAN OLEH ADMIN ]
+
+  LANGKAH 1 - CEK PESANAN BARU (STATUS: PENDING)
+    - Buka menu Orders, cari pesanan berstatus "Pending"
+    - Tunggu customer mengupload bukti pembayaran
+
+  LANGKAH 2 - VERIFIKASI PEMBAYARAN
+    - Buka detail pesanan
+    - Lihat bukti transfer yang diupload customer
+    - Cek jumlah transfer di rekening bank perusahaan
+    - Jika sesuai: ubah status ke "Confirmed"
+    - Jika tidak sesuai: hubungi customer atau batalkan
+
+  LANGKAH 3 - PRODUKSI
+    - Ubah status ke "In Production"
+    - Lihat detail kustomisasi (warna, gambar, teks, efek)
+    - Download file desain gambar jika ada
+    - Proses produksi sesuai spesifikasi
+
+  LANGKAH 4 - QUALITY CHECK & PACKING
+    - Setelah produksi selesai, ubah status ke "Quality Check"
+    - Periksa kualitas produk
+    - Setelah lolos QC, ubah status ke "Packing"
+
+  LANGKAH 5 - PENGIRIMAN
+    - Serahkan ke kurir
+    - Ubah status ke "Shipped"
+    - Input nomor resi pengiriman jika tersedia
+
+  LANGKAH 6 - SELESAI
+    - Setelah customer menerima, ubah status ke "Delivered"
+
+--------------------------------------------------------------------------------
+D3. MANAJEMEN PRODUKSI (ADMIN)
+--------------------------------------------------------------------------------
+
+  Menu: Admin Panel -> Productions
+
+  - Lihat catatan produksi yang sedang berjalan
+  - Update progress produksi per batch/order
+  - Catat informasi proses produksi
+
+--------------------------------------------------------------------------------
+D4. MANAJEMEN PEMBELIAN BAHAN (ADMIN)
+--------------------------------------------------------------------------------
+
+  Menu: Admin Panel -> Purchases
+
+  [ BUAT PURCHASE ORDER (PO) BARU ]
+  1. Klik tombol "Buat Purchase Order"
+  2. Pilih supplier dari daftar
+  3. Tentukan tanggal pembelian
+  4. Tambahkan item bahan yang dibeli:
+     - Nama bahan/produk
+     - Jumlah (quantity)
+     - Harga per satuan
+  5. Simpan PO
+
+  [ STATUS PEMBELIAN ]
+  - Pending   : PO dibuat, menunggu konfirmasi dari supplier
+  - Received  : Barang sudah diterima di gudang
+  - Cancelled : PO dibatalkan
+
+  [ KELOLA SUPPLIER ]
+  Menu: Admin Panel -> Suppliers
+  - Tambah, edit, atau hapus data supplier
+  - Data: nama perusahaan, kontak, alamat
+
+--------------------------------------------------------------------------------
+D5. LAPORAN KEUANGAN (ADMIN)
+--------------------------------------------------------------------------------
+
+  Menu: Admin Panel -> Laporan -> Laporan Keuangan
+
+  [ FILTER TANGGAL ]
+  - Atur rentang tanggal (tanggal mulai dan tanggal akhir) secara manual
+  - ATAU gunakan preset cepat:
+    * Hari Ini
+    * Minggu Ini
+    * Bulan Ini
+    * Tahun Ini
+
+  [ STATISTIK PENJUALAN ]
+  - Total revenue (dari pesanan lunas/paid)
+  - Total transaksi (semua pesanan di rentang tanggal)
+  - Rata-rata nilai per pesanan
+  - Jumlah pesanan dibatalkan
+  - Jumlah pesanan lunas dan belum lunas
+
+  [ STATISTIK PEMBELIAN BAHAN ]
+  - Total pengeluaran pembelian bahan baku
+  - Jumlah purchase order
+  - Rata-rata nilai per PO
+  - Jumlah PO pending, received, dan cancelled
+
+  [ TABEL DETAIL ]
+  - Rincian setiap transaksi penjualan dalam rentang tanggal
+  - Rincian setiap pembelian bahan baku dalam rentang tanggal
+
+  [ EXPORT EXCEL ]
+  - Klik "Export Penjualan"  -> download laporan penjualan (.xlsx)
+  - Klik "Export Pembelian" -> download laporan pembelian bahan (.xlsx)
+  - Nama file: laporan-keuangan-YYYY-MM-DD-to-YYYY-MM-DD.xlsx
+
+--------------------------------------------------------------------------------
+D6. MASTER DATA PRODUK (ADMIN)
+--------------------------------------------------------------------------------
+
+  Semua data produk dikelola melalui menu di panel admin:
+
+  Menu             | Fungsi
+  ------------------|----------------------------------------------
+  Decks             | Tambah/edit/hapus deck, atur harga & status
+  Wheels            | Kelola produk roda skateboard
+  Trucks            | Kelola truck (standard, hollow, titanium)
+  Griptapes         | Kelola produk griptape
+  Suppliers         | Data supplier bahan baku
+  Users             | Kelola akun admin
+  Customers         | Lihat daftar customer terdaftar
+
+  [ MENONAKTIFKAN PRODUK ]
+  - Buka menu produk (Decks/Wheels/dll.)
+  - Edit produk yang ingin dinonaktifkan
+  - Ubah status menjadi tidak aktif / nonaktif
+  - Produk tidak akan muncul di halaman publik
+  - Data produk tetap tersimpan (tidak dihapus)
+
+  [ MENAMBAH PRODUK BARU ]
+  1. Buka menu produk yang sesuai
+  2. Klik tombol "Tambah" / "Create"
+  3. Isi semua data yang diperlukan (nama, harga, stok, dll.)
+  4. Upload foto produk jika diperlukan
+  5. Simpan
+
+--------------------------------------------------------------------------------
+D7. MODERASI SHOWCASE (ADMIN)
+--------------------------------------------------------------------------------
+
+  Menu: Admin Panel -> Showcases
+
+  - Lihat semua submission showcase (termasuk yang belum disetujui)
+  - Review foto dan deskripsi desain yang disubmit
+  - Setujui desain: centang kolom "is_approved" -> tampil di halaman publik
+  - Tandai sebagai featured: centang "is_featured" -> untuk promosi khusus
+  - Hapus desain yang tidak sesuai/melanggar ketentuan
+
+--------------------------------------------------------------------------------
+D8. PENANGANAN KOMPLAIN (ADMIN)
+--------------------------------------------------------------------------------
+
+  Menu: Admin Panel -> Complaints
+
+  - Lihat semua komplain customer
+  - Filter berdasarkan status: open, in_progress, resolved, closed
+  - Buka detail komplain: baca pesan customer dan lihat pesanan terkait
+  - Update status penanganan komplain:
+    * Open       : Komplain baru masuk
+    * In Progress: Sedang ditangani
+    * Resolved   : Masalah sudah diselesaikan
+    * Closed     : Komplain ditutup
+  - Tambahkan catatan/respons admin
+
+================================================================================
+E. REFERENSI
+================================================================================
+
+--------------------------------------------------------------------------------
+E1. STATUS PESANAN
+--------------------------------------------------------------------------------
+
+  STATUS PESANAN   | STATUS BAYAR | KETERANGAN
+  -----------------|--------------|------------------------------------------
+  Pending          | Unpaid       | Pesanan baru, belum ada bukti bayar
+  Pending          | Paid         | Bukti bayar diupload, menunggu admin
+  Confirmed        | Paid         | Pembayaran dikonfirmasi
+  In Production    | Paid         | Proses produksi berjalan
+  Quality Check    | Paid         | Pemeriksaan kualitas produk
+  Packing          | Paid         | Pengemasan produk
+  Shipped          | Paid         | Diserahkan ke kurir
+  Delivered        | Paid         | Pesanan diterima customer
+  Cancelled        | -            | Pesanan dibatalkan
+
+--------------------------------------------------------------------------------
+E2. INFORMASI REKENING BANK
+--------------------------------------------------------------------------------
+
+  Bank Mandiri
+  Nomor Rekening : 1370-0123-4567-89
+  Atas Nama      : PT. DeckLab Indonesia
+
+  Bank BCA
+  Nomor Rekening : 012-345-6789
+  Atas Nama      : PT. DeckLab Indonesia
+
+  Bank BRI
+  Nomor Rekening : 0987-01-012345-56-7
+  Atas Nama      : PT. DeckLab Indonesia
+
+  PERHATIAN: Pastikan jumlah transfer TEPAT SAMA dengan total pesanan.
+             Setelah transfer, segera upload bukti pembayaran agar pesanan
+             diproses lebih cepat.
+
+================================================================================
+FORMAT NOMOR PESANAN
+================================================================================
+
+  Format  : DL-YYYYMMDD-XXXX
+  Contoh  : DL-20260822-0001
+
+  DL      = kode DeckLab
+  YYYYMMDD= tanggal pesanan dibuat (tahun-bulan-hari)
+  XXXX    = urutan pesanan di hari tersebut (mulai dari 0001)
+
+================================================================================
+KONTAK & BANTUAN
+================================================================================
+
+  Untuk pertanyaan dan bantuan, hubungi DeckLab melalui:
+  - Tombol WhatsApp yang tersedia di seluruh halaman website
+  - Email customer service
+
+================================================================================
+                     Dokumen ini milik PT. DeckLab Indonesia
+                            Manual Program v1.0 - 2026
+================================================================================

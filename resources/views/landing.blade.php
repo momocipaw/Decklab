@@ -72,30 +72,33 @@
                         @if(Auth::guard('customer')->check())
                             {{-- Logged-in Customer: Dropdown --}}
                             <div class="relative" id="accountDropdownContainer">
-                                <button onclick="document.getElementById('accountDropdown').classList.toggle('hidden')"
-                                    class="flex items-center gap-2 hover:opacity-70 transition-opacity text-sm font-medium text-black">
+                                <button onclick="document.getElementById('accountDropdown').classList.toggle('hidden'); document.getElementById('accountDropdown').classList.toggle('opacity-0'); document.getElementById('accountDropdown').classList.toggle('scale-95');"
+                                    class="flex items-center gap-1.5 sm:gap-2 hover:opacity-70 transition-opacity text-sm font-medium text-black">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                             d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                     </svg>
                                     <span class="hidden sm:inline max-w-[100px] truncate">{{ Auth::guard('customer')->user()->name }}</span>
-                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                     </svg>
                                 </button>
 
                                 {{-- Dropdown Menu --}}
-                                <div id="accountDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg z-50 py-2">
-                                    <a href="{{ route('customer.orders') }}" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                                <div id="accountDropdown" class="hidden opacity-0 scale-95 absolute right-[-10px] sm:right-0 mt-3 w-48 bg-white border border-gray-100 rounded-2xl shadow-xl z-50 py-2 origin-top-right transition-all duration-200">
+                                    <div class="px-4 py-2 mb-1 border-b border-gray-50 sm:hidden">
+                                        <p class="text-sm font-medium text-gray-900 truncate">{{ Auth::guard('customer')->user()->name }}</p>
+                                    </div>
+                                    <a href="{{ route('customer.orders') }}" class="block px-4 py-2.5 text-sm text-gray-700 hover:text-black hover:bg-gray-50 transition-colors">
                                         Pesanan Saya
                                     </a>
-                                    <a href="{{ route('customer.profile') }}" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                                    <a href="{{ route('customer.profile') }}" class="block px-4 py-2.5 text-sm text-gray-700 hover:text-black hover:bg-gray-50 transition-colors">
                                         Profil
                                     </a>
                                     <div class="border-t border-gray-100 my-1"></div>
                                     <form action="{{ route('customer.logout') }}" method="POST">
                                         @csrf
-                                        <button type="submit" class="block w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors">
+                                        <button type="submit" class="block w-full text-left px-4 py-2.5 text-sm text-red-500 hover:text-red-600 hover:bg-red-50 transition-colors">
                                             Keluar
                                         </button>
                                     </form>

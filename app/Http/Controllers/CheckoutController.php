@@ -2,26 +2,37 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\OrderInvoiceMail;
 use App\Models\ItemCustomization;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Payment;
+use App\Services\RajaOngkirService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class CheckoutController extends Controller
 {
+    public function __construct(protected RajaOngkirService $rajaOngkir)
+    {
+    }
+
     public function process(Request $request)
     {
         $request->validate([
-            'customer_name'    => 'required|string|max:255',
-            'customer_email'   => 'required|email',
-            'customer_phone'   => 'required|string',
-            'shipping_address' => 'required|string',
-            'shipping_zone'    => 'required|string',
-            'delivery_notes'   => 'nullable|string',
-            'bank_destination' => 'required|in:mandiri,bca,bri',
+            'customer_name'       => 'required|string|max:255',
+            'customer_email'      => 'required|email',
+            'customer_phone'      => 'required|string',
+            'shipping_address'    => 'required|string',
+            'shipping_zone'       => 'required|string',
+            'destination_city_id' => 'required|integer|min:1',
+            'courier'             => 'required|string',
+            'shipping_service'    => 'required|string',
+            'delivery_notes'      => 'nullable|string',
+            'bank_destination'    => 'required|in:mandiri,bca,bri',
         ]);
 
         $cart = session()->get('cart', []);
@@ -30,36 +41,70 @@ class CheckoutController extends Controller
             return back()->with('error', 'Keranjang kosong!');
         }
 
-        // Calculate totals
+        // Calculate subtotal
         $subtotal = collect($cart)->sum(function ($item) {
             $customPrice = isset($item['customization']['effect_price']) ? (float) $item['customization']['effect_price'] : 0;
             return ($item['unit_price'] + $customPrice) * $item['quantity'];
         });
 
-        $shippingCost = 25000;
+        // Verifikasi ongkir server-side (tidak percaya nilai dari client)
+        $destinationCityId = (int) $request->destination_city_id;
+        $courier           = $request->courier;
+        $shippingService   = strtoupper($request->shipping_service);
+        $totalWeight       = RajaOngkirService::calculateWeight($cart);
+
+        $shippingCost = 0;
+        $shippingEtd  = '-';
+        $cityName     = $request->shipping_zone;
+
+        try {
+            $services = $this->rajaOngkir->getCost($destinationCityId, $totalWeight, $courier);
+            $selected = collect($services)->firstWhere('service', $shippingService);
+
+            if ($selected) {
+                $shippingCost = (int) $selected['cost'];
+                $shippingEtd  = $selected['etd'];
+            } elseif (!empty($services)) {
+                Log::warning('Checkout: layanan tidak cocok, pakai fallback', compact('shippingService', 'services'));
+                $shippingCost = (int) $services[0]['cost'];
+                $shippingEtd  = $services[0]['etd'];
+            }
+
+            $resolvedCity = $this->rajaOngkir->getCityName($destinationCityId);
+            if ($resolvedCity) {
+                $cityName = $resolvedCity;
+            }
+        } catch (\Exception $e) {
+            Log::error('Checkout: gagal verifikasi ongkir: ' . $e->getMessage());
+        }
+
         $total = $subtotal + $shippingCost;
 
         // Get customer_id if logged in
         $customerId = Auth::guard('customer')->id();
 
-        DB::transaction(function () use ($request, $cart, $subtotal, $shippingCost, $total, $customerId) {
+        DB::transaction(function () use ($request, $cart, $subtotal, $shippingCost, $shippingEtd, $total, $customerId, $destinationCityId, $courier, $shippingService, $cityName) {
             // Create order
             $order = Order::create([
-                'order_number'     => Order::generateOrderNumber(),
-                'customer_id'      => $customerId,
-                'customer_name'    => $request->customer_name,
-                'customer_email'   => $request->customer_email,
-                'customer_phone'   => $request->customer_phone,
-                'status'           => 'pending',
-                'subtotal'         => $subtotal,
-                'shipping_cost'    => $shippingCost,
-                'total'            => $total,
-                'payment_method'   => 'bank_transfer',
-                'bank_destination' => $request->bank_destination,
-                'payment_status'   => 'unpaid',
-                'shipping_address' => $request->shipping_address,
-                'shipping_zone'    => $request->shipping_zone,
-                'delivery_notes'   => $request->delivery_notes,
+                'order_number'        => Order::generateOrderNumber(),
+                'customer_id'         => $customerId,
+                'customer_name'       => $request->customer_name,
+                'customer_email'      => $request->customer_email,
+                'customer_phone'      => $request->customer_phone,
+                'status'              => 'pending',
+                'subtotal'            => $subtotal,
+                'shipping_cost'       => $shippingCost,
+                'total'               => $total,
+                'payment_method'      => 'bank_transfer',
+                'bank_destination'    => $request->bank_destination,
+                'payment_status'      => 'unpaid',
+                'shipping_address'    => $request->shipping_address,
+                'shipping_zone'       => $cityName,
+                'destination_city_id' => $destinationCityId,
+                'courier'             => strtoupper($courier),
+                'shipping_service'    => $shippingService,
+                'shipping_etd'        => $shippingEtd,
+                'delivery_notes'      => $request->delivery_notes,
             ]);
 
             // Create order items + customization records
@@ -126,6 +171,21 @@ class CheckoutController extends Controller
             // Store order number for redirect
             session(['last_order_number' => $order->order_number]);
         });
+
+        // Kirim email invoice ke pemesan
+        try {
+            $lastOrderNumber = session('last_order_number');
+            $orderForMail = Order::where('order_number', $lastOrderNumber)
+                ->with(['items', 'latestPayment'])
+                ->first();
+
+            if ($orderForMail) {
+                Mail::to($orderForMail->customer_email)
+                    ->send(new OrderInvoiceMail($orderForMail));
+            }
+        } catch (\Exception $e) {
+            Log::error('Checkout: gagal mengirim email invoice: ' . $e->getMessage());
+        }
 
         return redirect()->route('order.confirmation', session('last_order_number'));
     }

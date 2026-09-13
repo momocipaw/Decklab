@@ -1,0 +1,48 @@
+{
+  "_GLTFLoader-BsjpzRVE.js": {
+    "file": "assets/GLTFLoader-BsjpzRVE.js",
+    "name": "GLTFLoader"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-mzRsqXUP.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-D4FUxd12.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/deck.js": {
+    "file": "assets/deck-CrUA2ZWg.js",
+    "name": "deck",
+    "src": "resources/js/deck.js",
+    "isEntry": true,
+    "imports": [
+      "_GLTFLoader-BsjpzRVE.js"
+    ]
+  },
+  "resources/js/griptape.js": {
+    "file": "assets/griptape-cifOb0Bp.js",
+    "name": "griptape",
+    "src": "resources/js/griptape.js",
+    "isEntry": true,
+    "imports": [
+      "_GLTFLoader-BsjpzRVE.js"
+    ]
+  },
+  "resources/js/wheel.js": {
+    "file": "assets/wheel-DeW8XCBq.js",
+    "name": "wheel",
+    "src": "resources/js/wheel.js",
+    "isEntry": true,
+    "imports": [
+      "_GLTFLoader-BsjpzRVE.js"
+    ]
+  }
+}

@@ -46,4 +46,12 @@ class Customer extends Authenticatable
     {
         return $this->hasMany(Showcase::class);
     }
+
+    /**
+     * Get all complaints submitted by this customer.
+     */
+    public function complaints()
+    {
+        return $this->hasMany(Complaint::class);
+    }
 }

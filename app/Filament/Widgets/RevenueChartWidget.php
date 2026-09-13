@@ -15,8 +15,7 @@ class RevenueChartWidget extends ChartWidget
 
     protected ?string $maxHeight = '280px';
 
-    // Prevents this widget from appearing on the main dashboard
-    protected static bool $isDiscovered = false;
+
 
     /**
      * Receive filter data from the parent page.

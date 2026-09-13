@@ -73,6 +73,10 @@
     .fr-stat.amber::after { background:#f59e0b; }
     .fr-stat.red .fr-stat-icon { background:#fef2f2; color:#ef4444; }
     .fr-stat.red::after { background:#ef4444; }
+    .fr-stat.purple .fr-stat-icon { background:#faf5ff; color:#8b5cf6; }
+    .fr-stat.purple::after { background:#8b5cf6; }
+    .fr-stat.indigo .fr-stat-icon { background:#eef2ff; color:#6366f1; }
+    .fr-stat.indigo::after { background:#6366f1; }
 
     /* Chart Section */
     .fr-chart-card {
@@ -145,6 +149,37 @@
     .fr-empty svg { width:3rem; height:3rem; margin:0 auto .75rem; opacity:.5; }
     .fr-empty p { font-size:.875rem; }
 
+    /* Section Divider */
+    .fr-divider {
+        display:flex; align-items:center; gap:1rem;
+        padding:.5rem 0;
+    }
+    .fr-divider-line {
+        flex:1; height:1px; background:#e2e8f0;
+    }
+    .fr-divider-label {
+        font-size:.8rem; font-weight:700; letter-spacing:.1em;
+        text-transform:uppercase; color:#64748b;
+        display:flex; align-items:center; gap:.5rem;
+        white-space:nowrap;
+    }
+    .fr-divider-label svg { width:1rem; height:1rem; }
+
+    /* Net Profit Banner */
+    .fr-net-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius:1rem; padding:1.5rem 2rem;
+        display:flex; align-items:center; justify-content:space-between;
+        flex-wrap:wrap; gap:1rem;
+    }
+    .fr-net-item { text-align:center; flex:1; min-width:140px; }
+    .fr-net-label { font-size:.65rem; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:#64748b; }
+    .fr-net-value { font-size:1.4rem; font-weight:800; color:#f1f5f9; margin-top:.2rem; }
+    .fr-net-value.income { color:#34d399; }
+    .fr-net-value.expense { color:#f87171; }
+    .fr-net-value.profit { color:#60a5fa; }
+    .fr-net-sep { width:1px; height:3rem; background:#334155; }
+
     /* Dark mode overrides */
     .dark .fr-filter, .dark .fr-stat, .dark .fr-chart-card, .dark .fr-table-card {
         background:#1e293b; border-color:#334155;
@@ -159,11 +194,17 @@
     .dark .fr-preset-btn { background:#0f172a; border-color:#334155; color:#94a3b8; }
     .dark .fr-preset-btn:hover { background:#334155; color:#f1f5f9; }
     .dark .fr-stat-label, .dark .fr-stat-sub, .dark .fr-section-title, .dark .fr-filter-title { color:#64748b; }
+    .dark .fr-divider-line { background:#334155; }
+    .dark .fr-divider-label { color:#94a3b8; }
+    .dark .fr-net-banner { background:linear-gradient(135deg, #020617 0%, #0f172a 100%); }
 </style>
 
 @php
     $stats = $this->stats;
     $orders = $this->orders;
+    $purchaseStats = $this->purchaseStats;
+    $purchases = $this->purchases;
+    $netProfit = $stats['totalRevenue'] - $purchaseStats['totalSpent'];
 @endphp
 
 <div class="fr-wrapper">
@@ -198,7 +239,37 @@
         </div>
     </div>
 
-    {{-- ② SUMMARY STATS --}}
+    {{-- ★ NET PROFIT BANNER --}}
+    <div class="fr-net-banner">
+        <div class="fr-net-item">
+            <p class="fr-net-label">Total Pendapatan</p>
+            <p class="fr-net-value income">Rp {{ number_format($stats['totalRevenue'], 0, ',', '.') }}</p>
+        </div>
+        <div class="fr-net-sep"></div>
+        <div class="fr-net-item">
+            <p class="fr-net-label">Total Pembelian</p>
+            <p class="fr-net-value expense">Rp {{ number_format($purchaseStats['totalSpent'], 0, ',', '.') }}</p>
+        </div>
+        <div class="fr-net-sep"></div>
+        <div class="fr-net-item">
+            <p class="fr-net-label">Laba Bersih</p>
+            <p class="fr-net-value profit">Rp {{ number_format($netProfit, 0, ',', '.') }}</p>
+        </div>
+    </div>
+
+    {{-- ════════════════════════════════════════════════════════════ --}}
+    {{-- SECTION: PENJUALAN (SALES) --}}
+    {{-- ════════════════════════════════════════════════════════════ --}}
+    <div class="fr-divider">
+        <div class="fr-divider-line"></div>
+        <div class="fr-divider-label">
+            <x-heroicon-o-arrow-trending-up class="w-4 h-4" />
+            Laporan Penjualan
+        </div>
+        <div class="fr-divider-line"></div>
+    </div>
+
+    {{-- ② SALES SUMMARY STATS --}}
     <div class="fr-stats">
         {{-- Total Pendapatan --}}
         <div class="fr-stat green">
@@ -263,12 +334,12 @@
         ], key('revenue-chart-' . $this->start_date . '-' . $this->end_date))
     </div>
 
-    {{-- ④ TRANSACTION TABLE --}}
+    {{-- ④ SALES TRANSACTION TABLE --}}
     <div class="fr-table-card">
         <div class="fr-table-header">
             <div class="fr-section-title">
                 <x-heroicon-o-table-cells class="w-4 h-4" />
-                Detail Transaksi
+                Detail Transaksi Penjualan
                 <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:.8rem; color:#64748b;">
                     ({{ $orders->count() }} pesanan)
                 </span>
@@ -277,7 +348,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
                 </svg>
-                <span wire:loading.remove wire:target="exportExcel">Ekspor Excel</span>
+                <span wire:loading.remove wire:target="exportExcel">Ekspor Penjualan</span>
                 <span wire:loading wire:target="exportExcel">Mengunduh...</span>
             </button>
         </div>
@@ -377,6 +448,144 @@
                 <x-heroicon-o-document-magnifying-glass class="w-12 h-12" />
                 <p style="font-weight:600; margin-bottom:.25rem;">Tidak ada data transaksi</p>
                 <p>Tidak ditemukan pesanan dalam periode yang dipilih.</p>
+            </div>
+        @endif
+    </div>
+
+    {{-- ════════════════════════════════════════════════════════════ --}}
+    {{-- SECTION: PEMBELIAN (PURCHASES) --}}
+    {{-- ════════════════════════════════════════════════════════════ --}}
+    <div class="fr-divider">
+        <div class="fr-divider-line"></div>
+        <div class="fr-divider-label">
+            <x-heroicon-o-arrow-trending-down class="w-4 h-4" />
+            Laporan Pembelian
+        </div>
+        <div class="fr-divider-line"></div>
+    </div>
+
+    {{-- ⑤ PURCHASE SUMMARY STATS --}}
+    <div class="fr-stats">
+        {{-- Total Pembelian --}}
+        <div class="fr-stat purple">
+            <div class="fr-stat-icon">
+                <x-heroicon-o-truck class="w-5 h-5" />
+            </div>
+            <p class="fr-stat-label">Total Pembelian</p>
+            <p class="fr-stat-value">Rp {{ number_format($purchaseStats['totalSpent'], 0, ',', '.') }}</p>
+            <p class="fr-stat-sub">Dari pembelian status diterima</p>
+        </div>
+
+        {{-- Jumlah Pembelian --}}
+        <div class="fr-stat indigo">
+            <div class="fr-stat-icon">
+                <x-heroicon-o-clipboard-document-list class="w-5 h-5" />
+            </div>
+            <p class="fr-stat-label">Jumlah Pembelian</p>
+            <p class="fr-stat-value">{{ number_format($purchaseStats['totalTransactions']) }}</p>
+            <p class="fr-stat-sub">
+                {{ $purchaseStats['receivedCount'] }} diterima · {{ $purchaseStats['pendingCount'] }} menunggu
+            </p>
+        </div>
+
+        {{-- Rata-rata Pembelian --}}
+        <div class="fr-stat amber">
+            <div class="fr-stat-icon">
+                <x-heroicon-o-receipt-percent class="w-5 h-5" />
+            </div>
+            <p class="fr-stat-label">Rata-rata Pembelian</p>
+            <p class="fr-stat-value">Rp {{ number_format($purchaseStats['avgPurchaseValue'], 0, ',', '.') }}</p>
+            <p class="fr-stat-sub">Per transaksi diterima</p>
+        </div>
+
+        {{-- Dibatalkan --}}
+        <div class="fr-stat red">
+            <div class="fr-stat-icon">
+                <x-heroicon-o-x-circle class="w-5 h-5" />
+            </div>
+            <p class="fr-stat-label">Pembelian Dibatalkan</p>
+            <p class="fr-stat-value">{{ $purchaseStats['cancelledCount'] }}</p>
+            <p class="fr-stat-sub">Dalam periode ini</p>
+        </div>
+    </div>
+
+    {{-- ⑥ PURCHASE DETAIL TABLE --}}
+    <div class="fr-table-card">
+        <div class="fr-table-header">
+            <div class="fr-section-title">
+                <x-heroicon-o-table-cells class="w-4 h-4" />
+                Detail Transaksi Pembelian
+                <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:.8rem; color:#64748b;">
+                    ({{ $purchases->count() }} transaksi)
+                </span>
+            </div>
+            <button wire:click="exportPurchaseExcel" class="fr-export-btn" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span wire:loading.remove wire:target="exportPurchaseExcel">Ekspor Pembelian</span>
+                <span wire:loading wire:target="exportPurchaseExcel">Mengunduh...</span>
+            </button>
+        </div>
+
+        @if($purchases->count() > 0)
+            <div style="overflow-x:auto;">
+                <table class="fr-table">
+                    <thead>
+                        <tr>
+                            <th>No. Pembelian</th>
+                            <th>Tanggal</th>
+                            <th>Supplier</th>
+                            <th>Jumlah Item</th>
+                            <th>Total Biaya</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($purchases as $purchase)
+                            <tr>
+                                <td class="fw mono">{{ $purchase->purchase_number }}</td>
+                                <td>{{ $purchase->purchase_date->format('d M Y') }}</td>
+                                <td>
+                                    <div class="fw">{{ $purchase->supplier->name ?? '-' }}</div>
+                                </td>
+                                <td>{{ $purchase->items->sum('quantity') }} item</td>
+                                <td class="fw">Rp {{ number_format($purchase->total_cost, 0, ',', '.') }}</td>
+                                <td>
+                                    @php
+                                        $psBadge = match($purchase->status) {
+                                            'received' => 'fr-badge-ok',
+                                            'pending' => 'fr-badge-warn',
+                                            'cancelled' => 'fr-badge-err',
+                                            default => 'fr-badge-gray',
+                                        };
+                                        $psLabel = match($purchase->status) {
+                                            'pending' => 'Menunggu',
+                                            'received' => 'Diterima',
+                                            'cancelled' => 'Dibatalkan',
+                                            default => ucfirst($purchase->status),
+                                        };
+                                    @endphp
+                                    <span class="fr-badge {{ $psBadge }}">{{ $psLabel }}</span>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            {{-- Table Footer Summary --}}
+            <div style="padding:1rem 2rem; background:#f8fafc; border-top:1px solid #f1f5f9; display:flex; justify-content:flex-end; gap:2rem;">
+                <div style="text-align:right;">
+                    <span style="font-size:.65rem; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:#94a3b8;">Total Biaya Pembelian</span>
+                    <p style="font-size:1.1rem; font-weight:800; color:#f87171;">Rp {{ number_format($purchases->sum('total_cost'), 0, ',', '.') }}</p>
+                </div>
+            </div>
+        @else
+            <div class="fr-empty">
+                <x-heroicon-o-document-magnifying-glass class="w-12 h-12" />
+                <p style="font-weight:600; margin-bottom:.25rem;">Tidak ada data pembelian</p>
+                <p>Tidak ditemukan transaksi pembelian dalam periode yang dipilih.</p>
             </div>
         @endif
     </div>

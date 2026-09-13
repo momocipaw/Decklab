@@ -8,4 +8,9 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateDeck extends CreateRecord
 {
     protected static string $resource = DeckResource::class;
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

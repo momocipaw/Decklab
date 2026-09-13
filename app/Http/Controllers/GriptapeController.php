@@ -9,13 +9,24 @@ class GriptapeController extends Controller
 {
     public function selection()
     {
-        $griptapes = Griptape::active()->get();
+        // Ambil semua griptape aktif, diurutkan terbaru dulu
+        $griptapes = Griptape::active()->latest()->get();
+
+        if ($griptapes->isEmpty()) {
+            abort(404, 'Tidak ada griptape aktif saat ini.');
+        }
+
         return view('layouts.griptape_selection', compact('griptapes'));
     }
 
-    public function customize()
+    public function customize(Request $request)
     {
-        $griptape = Griptape::active()->first();
+        $id = $request->query('id');
+        
+        $griptape = $id 
+            ? Griptape::active()->findOrFail($id)
+            : Griptape::active()->latest()->firstOrFail();
+            
         return view('layouts.griptape', compact('griptape'));
     }
 

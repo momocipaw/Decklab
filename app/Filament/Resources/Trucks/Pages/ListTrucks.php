@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Trucks\Pages;
 
 use App\Filament\Resources\Trucks\TruckResource;
+use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListTrucks extends ListRecords
@@ -11,6 +12,8 @@ class ListTrucks extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [];
+        return [
+            CreateAction::make()->label('Tambah Truck'),
+        ];
     }
 }

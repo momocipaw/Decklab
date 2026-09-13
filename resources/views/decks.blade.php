@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Decks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decks - Kustomisasi | DeckLab</title>
   <style>
     @@font-face {
       font-family: 'TWKEverett';
@@ -30,11 +31,11 @@
 <body class="bg-white overflow-hidden">
 
   <!-- Navigation Header -->
-  <div class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4">
+  <div class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-3 sm:p-4">
 
     <!-- Back Button -->
     <button onclick="confirmBack()"
-      class="flex items-center gap-2 px-4 py-2 text-sm bg-white text-black rounded-full hover:scale-95 transition">
+      class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm bg-white text-black rounded-full hover:scale-95 transition min-h-[40px]">
 
       <!-- Left Arrow -->
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -47,7 +48,7 @@
 
     <!-- Add Button -->
     <button onclick="showAddModal()"
-      class="flex items-center gap-2 px-4 py-2 text-sm bg-white text-black rounded-full hover:scale-95 transition">
+      class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm bg-white text-black rounded-full hover:scale-95 transition min-h-[40px]">
 
       Add
 
@@ -208,8 +209,8 @@
   </script>
 
   <!-- 3D Canvas -->
-  <div id="deck-canvas" class="w-full h-screen"
-    style="position: relative; z-index: 1; background: radial-gradient(circle, #575a5d 0, #0e0e10 90%);"></div>
+  <div id="deck-canvas" class="w-full"
+    style="position: relative; z-index: 1; height: 100vh; background: radial-gradient(circle, #575a5d 0, #0e0e10 90%);"></div>
 
   <!-- Customization Panel -->
   <div class="customization-panel mt-6">

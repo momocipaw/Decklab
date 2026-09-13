@@ -17,6 +17,9 @@ class DatabaseSeeder extends Seeder
             WheelSeeder::class,
             TruckSeeder::class,
             GriptapeSeeder::class,
+            ProvinceSeeder::class,
+            CitySeeder::class,
+            CustomerDummySeeder::class,
         ]);
     }
 }

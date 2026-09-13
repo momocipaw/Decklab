@@ -3,8 +3,10 @@
 namespace App\Filament\Pages;
 
 use App\Exports\FinancialReportExport;
+use App\Exports\PurchaseReportExport;
 use App\Filament\Widgets\RevenueChartWidget;
 use App\Models\Order;
+use App\Models\Purchase;
 use BackedEnum;
 use Carbon\Carbon;
 use Filament\Actions\Action;
@@ -20,7 +22,12 @@ class FinancialReport extends Page
 
     protected static ?string $title = 'Laporan Keuangan';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 1;
+
+    public static function getNavigationGroup(): ?string
+    {
+        return 'Laporan';
+    }
 
     protected string $view = 'filament.pages.financial-report';
 
@@ -81,7 +88,7 @@ class FinancialReport extends Page
     }
 
     /**
-     * Export to Excel.
+     * Export penjualan to Excel.
      */
     public function exportExcel()
     {
@@ -93,7 +100,19 @@ class FinancialReport extends Page
     }
 
     /**
-     * Computed: Summary stats for the view.
+     * Export pembelian to Excel.
+     */
+    public function exportPurchaseExcel()
+    {
+        $start = Carbon::parse($this->start_date)->startOfDay();
+        $end = Carbon::parse($this->end_date)->endOfDay();
+        $filename = 'laporan-pembelian-' . $this->start_date . '-to-' . $this->end_date . '.xlsx';
+
+        return Excel::download(new PurchaseReportExport($start, $end), $filename);
+    }
+
+    /**
+     * Computed: Summary stats for the view (penjualan).
      */
     public function getStatsProperty(): array
     {
@@ -127,6 +146,41 @@ class FinancialReport extends Page
     }
 
     /**
+     * Computed: Purchase stats for the view (pembelian).
+     */
+    public function getPurchaseStatsProperty(): array
+    {
+        $start = Carbon::parse($this->start_date)->startOfDay();
+        $end = Carbon::parse($this->end_date)->endOfDay();
+
+        $receivedPurchases = Purchase::where('status', 'received')
+            ->whereBetween('purchase_date', [$start, $end]);
+
+        $allPurchases = Purchase::whereBetween('purchase_date', [$start, $end]);
+
+        $totalSpent = (clone $receivedPurchases)->sum('total_cost');
+        $totalTransactions = (clone $allPurchases)->count();
+        $receivedCount = (clone $receivedPurchases)->count();
+        $avgPurchaseValue = $receivedCount > 0 ? $totalSpent / $receivedCount : 0;
+
+        $pendingCount = Purchase::where('status', 'pending')
+            ->whereBetween('purchase_date', [$start, $end])
+            ->count();
+        $cancelledCount = Purchase::where('status', 'cancelled')
+            ->whereBetween('purchase_date', [$start, $end])
+            ->count();
+
+        return [
+            'totalSpent' => $totalSpent,
+            'totalTransactions' => $totalTransactions,
+            'avgPurchaseValue' => $avgPurchaseValue,
+            'pendingCount' => $pendingCount,
+            'receivedCount' => $receivedCount,
+            'cancelledCount' => $cancelledCount,
+        ];
+    }
+
+    /**
      * Computed: Orders for the detail table.
      */
     public function getOrdersProperty()
@@ -140,13 +194,22 @@ class FinancialReport extends Page
     }
 
     /**
-     * Pass filters to widgets (RevenueChartWidget).
+     * Computed: Purchases for the detail table.
      */
+    public function getPurchasesProperty()
+    {
+        $start = Carbon::parse($this->start_date)->startOfDay();
+        $end = Carbon::parse($this->end_date)->endOfDay();
+
+        return Purchase::with(['supplier', 'items'])
+            ->whereBetween('purchase_date', [$start, $end])
+            ->orderBy('purchase_date', 'desc')
+            ->get();
+    }
+
     protected function getHeaderWidgets(): array
     {
-        return [
-            RevenueChartWidget::class,
-        ];
+        return [];
     }
 
     public function getHeaderWidgetsColumns(): int|array

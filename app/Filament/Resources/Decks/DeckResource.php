@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Decks;
 
+use App\Filament\Resources\Decks\Pages\CreateDeck;
 use App\Filament\Resources\Decks\Pages\EditDeck;
 use App\Filament\Resources\Decks\Pages\ListDecks;
 use App\Filament\Resources\Decks\Schemas\DeckForm;
@@ -17,7 +18,7 @@ class DeckResource extends Resource
 {
     protected static ?string $model = Deck::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = null;
 
     protected static ?string $navigationLabel = 'Decks';
 
@@ -25,7 +26,7 @@ class DeckResource extends Resource
 
     public static function getNavigationGroup(): ?string
     {
-        return 'Products';
+        return 'Produk';
     }
 
     public static function form(Schema $schema): Schema
@@ -48,8 +49,9 @@ class DeckResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => ListDecks::route('/'),
-            'edit'  => EditDeck::route('/{record}/edit'),
+            'index'  => ListDecks::route('/'),
+            'create' => CreateDeck::route('/create'),
+            'edit'   => EditDeck::route('/{record}/edit'),
         ];
     }
 }

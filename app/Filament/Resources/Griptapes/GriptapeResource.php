@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Griptapes;
 
+use App\Filament\Resources\Griptapes\Pages\CreateGriptape;
 use App\Filament\Resources\Griptapes\Pages\EditGriptape;
 use App\Filament\Resources\Griptapes\Pages\ListGriptapes;
 use App\Filament\Resources\Griptapes\Schemas\GriptapeForm;
@@ -17,7 +18,7 @@ class GriptapeResource extends Resource
 {
     protected static ?string $model = Griptape::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSquares2x2;
+    protected static string|BackedEnum|null $navigationIcon = null;
 
     protected static ?string $navigationLabel = 'Griptapes';
 
@@ -25,7 +26,7 @@ class GriptapeResource extends Resource
 
     public static function getNavigationGroup(): ?string
     {
-        return 'Products';
+        return 'Produk';
     }
 
     public static function form(Schema $schema): Schema
@@ -48,8 +49,9 @@ class GriptapeResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => ListGriptapes::route('/'),
-            'edit'  => EditGriptape::route('/{record}/edit'),
+            'index'  => ListGriptapes::route('/'),
+            'create' => CreateGriptape::route('/create'),
+            'edit'   => EditGriptape::route('/{record}/edit'),
         ];
     }
 }

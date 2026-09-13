@@ -21,7 +21,15 @@ class OrderResource extends Resource
 
     protected static ?string $navigationLabel = 'Order';
 
-    protected static ?int $navigationSort = 2;
+    public static function getNavigationGroup(): ?string
+    {
+        return 'Penjualan & Produksi';
+    }
+
+    public static function getNavigationSort(): ?int
+    {
+        return 1;
+    }
 
     public static function canCreate(): bool
     {

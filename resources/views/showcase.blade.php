@@ -14,6 +14,7 @@
             font-style: normal;
             font-display: swap;
         }
+
         @@font-face {
             font-family: 'TWKEverett';
             src: url('{{ asset('fonts/TWKEverett-Regular.otf') }}') format('opentype');
@@ -21,7 +22,10 @@
             font-style: normal;
             font-display: swap;
         }
-        html, body, * {
+
+        html,
+        body,
+        * {
             font-family: 'TWKEverett', ui-sans-serif, system-ui, sans-serif !important;
         }
     </style>
@@ -42,7 +46,7 @@
                             class="text-black text-base lg:text-[20px] hover:opacity-70 transition-opacity">Decks</a>
                         <a href="{{ url('/wheels-selection') }}"
                             class="text-black text-base lg:text-[20px] hover:opacity-70 transition-opacity">Wheels</a>
-                        <a href="{{ url('/griptape') }}"
+                        <a href="{{ url('/griptape-selection') }}"
                             class="text-black text-base lg:text-[20px] hover:opacity-70 transition-opacity">Griptape</a>
                         <a href="{{ url('/trucks-selection') }}"
                             class="text-black text-base lg:text-[20px] hover:opacity-70 transition-opacity">Trucks</a>
@@ -102,7 +106,8 @@
 
                 <!-- Flash Messages -->
                 @if(session('success'))
-                    <div class="mb-5 px-4 py-3 bg-green-50 border border-green-200 text-green-800 text-sm font-medium flex items-center gap-2">
+                    <div
+                        class="mb-5 px-4 py-3 bg-green-50 border border-green-200 text-green-800 text-sm font-medium flex items-center gap-2">
                         <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                         </svg>
@@ -142,7 +147,8 @@
                     <button onclick="openUploadModal()"
                         class="inline-flex items-center gap-2 px-4 py-1.5 text-sm sm:text-base font-medium border border-black bg-white text-black hover:bg-black hover:text-white transition-all duration-200">
                         <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4">
+                            </path>
                         </svg>
                         Upload Design
                     </button>
@@ -166,15 +172,15 @@
 
                                 <!-- Like button overlay -->
                                 @php $isLiked = in_array($showcase->id, $likedIds); @endphp
-                                <button onclick="toggleLike(this)" data-id="{{ $showcase->id }}" data-liked="{{ $isLiked ? 'true' : 'false' }}"
+                                <button onclick="toggleLike(this)" data-id="{{ $showcase->id }}"
+                                    data-liked="{{ $isLiked ? 'true' : 'false' }}"
                                     class="like-btn absolute bottom-3 right-3 z-10 flex items-center gap-1.5 bg-white px-3 py-1.5 text-xs font-medium {{ $isLiked ? 'text-red-500' : 'text-black' }} border border-gray-200 hover:border-gray-400 transition-all duration-200 select-none shadow-sm"
                                     aria-label="Like">
                                     <svg class="like-icon w-4 h-4 transition-all duration-200"
                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                         fill="{{ $isLiked ? 'currentColor' : 'none' }}"
-                                        stroke="{{ $isLiked ? 'none' : 'currentColor' }}"
-                                        stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round">
+                                        stroke="{{ $isLiked ? 'none' : 'currentColor' }}" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
                                         <path
                                             d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                                     </svg>
@@ -212,55 +218,62 @@
                 <!-- Modal Header -->
                 <div class="flex items-center justify-between px-6 py-4 border-b border-black">
                     <h2 class="text-xl sm:text-2xl font-medium">Upload Design</h2>
-                    <button onclick="closeUploadModal()" class="p-1 hover:opacity-60 transition-opacity" aria-label="Close">
+                    <button onclick="closeUploadModal()" class="p-1 hover:opacity-60 transition-opacity"
+                        aria-label="Close">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                     </button>
                 </div>
 
                 <!-- Modal Body -->
-                <form action="{{ route('showcase.store') }}" method="POST" enctype="multipart/form-data" class="px-6 py-5 space-y-5">
+                <form action="{{ route('showcase.store') }}" method="POST" enctype="multipart/form-data"
+                    class="px-6 py-5 space-y-5">
                     @csrf
 
                     <!-- Name (only for guest) -->
                     @if(!Auth::guard('customer')->check())
                         <div>
-                            <label for="submitted_by" class="block text-sm font-medium text-black mb-1.5">Nama Kamu <span class="text-red-500">*</span></label>
-                            <input type="text" name="submitted_by" id="submitted_by"
-                                value="{{ old('submitted_by') }}"
+                            <label for="submitted_by" class="block text-sm font-medium text-black mb-1.5">Nama Kamu <span
+                                    class="text-red-500">*</span></label>
+                            <input type="text" name="submitted_by" id="submitted_by" value="{{ old('submitted_by') }}"
                                 placeholder="Masukkan nama kamu"
                                 class="w-full px-3 py-2.5 border border-gray-300 text-sm focus:border-black focus:ring-0 focus:outline-none transition-colors"
                                 required>
                         </div>
                     @else
                         <div class="px-3 py-2.5 bg-gray-50 border border-gray-200 text-sm text-gray-600">
-                            Upload sebagai <span class="font-medium text-black">{{ Auth::guard('customer')->user()->name }}</span>
+                            Upload sebagai <span
+                                class="font-medium text-black">{{ Auth::guard('customer')->user()->name }}</span>
                         </div>
                     @endif
 
                     <!-- Title -->
                     <div>
-                        <label for="title" class="block text-sm font-medium text-black mb-1.5">Judul Desain <span class="text-red-500">*</span></label>
-                        <input type="text" name="title" id="title"
-                            value="{{ old('title') }}"
+                        <label for="title" class="block text-sm font-medium text-black mb-1.5">Judul Desain <span
+                                class="text-red-500">*</span></label>
+                        <input type="text" name="title" id="title" value="{{ old('title') }}"
                             placeholder="e.g. MIDNIGHT SERPENT"
                             class="w-full px-3 py-2.5 border border-gray-300 text-sm focus:border-black focus:ring-0 focus:outline-none transition-colors uppercase"
-                            maxlength="100"
-                            required>
+                            maxlength="100" required>
                     </div>
 
                     <!-- Image Upload -->
                     <div>
-                        <label class="block text-sm font-medium text-black mb-1.5">Gambar Desain <span class="text-red-500">*</span></label>
+                        <label class="block text-sm font-medium text-black mb-1.5">Gambar Desain <span
+                                class="text-red-500">*</span></label>
                         <div id="dropZone"
                             class="relative border-2 border-dashed border-gray-300 hover:border-black transition-colors cursor-pointer"
                             onclick="document.getElementById('imageInput').click()">
 
                             <!-- Default state -->
                             <div id="dropZoneDefault" class="flex flex-col items-center justify-center py-10 px-4">
-                                <svg class="w-10 h-10 text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                <svg class="w-10 h-10 text-gray-400 mb-3" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                    </path>
                                 </svg>
                                 <p class="text-sm text-gray-500 text-center">
                                     <span class="font-medium text-black">Klik untuk upload</span> atau drag & drop
@@ -270,24 +283,25 @@
 
                             <!-- Preview state -->
                             <div id="dropZonePreview" class="hidden">
-                                <img id="imagePreview" src="" alt="Preview" class="w-full aspect-[4/5] object-contain bg-black p-4">
-                                <div class="px-3 py-2 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
+                                <img id="imagePreview" src="" alt="Preview"
+                                    class="w-full aspect-[4/5] object-contain bg-black p-4">
+                                <div
+                                    class="px-3 py-2 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
                                     <span id="fileName" class="text-xs text-gray-500 truncate"></span>
-                                    <button type="button" onclick="event.stopPropagation(); clearImage()" class="text-xs text-red-500 hover:text-red-700 font-medium">Hapus</button>
+                                    <button type="button" onclick="event.stopPropagation(); clearImage()"
+                                        class="text-xs text-red-500 hover:text-red-700 font-medium">Hapus</button>
                                 </div>
                             </div>
 
-                            <input type="file" name="image" id="imageInput"
-                                accept="image/jpeg,image/jpg,image/png"
-                                class="hidden"
-                                onchange="previewImage(this)"
-                                required>
+                            <input type="file" name="image" id="imageInput" accept="image/jpeg,image/jpg,image/png"
+                                class="hidden" onchange="previewImage(this)" required>
                         </div>
                     </div>
 
                     <!-- Description -->
                     <div>
-                        <label for="description" class="block text-sm font-medium text-black mb-1.5">Deskripsi <span class="text-gray-400">(opsional)</span></label>
+                        <label for="description" class="block text-sm font-medium text-black mb-1.5">Deskripsi <span
+                                class="text-gray-400">(opsional)</span></label>
                         <textarea name="description" id="description" rows="3"
                             placeholder="Ceritakan tentang desain kamu..."
                             class="w-full px-3 py-2.5 border border-gray-300 text-sm focus:border-black focus:ring-0 focus:outline-none transition-colors resize-none"
@@ -296,10 +310,13 @@
 
                     <!-- Info -->
                     <div class="flex items-start gap-2 px-3 py-2.5 bg-gray-50 border border-gray-200">
-                        <svg class="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        <svg class="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <p class="text-xs text-gray-500">Desain kamu akan ditinjau oleh tim DeckLab sebelum ditampilkan di galeri showcase.</p>
+                        <p class="text-xs text-gray-500">Desain kamu akan ditinjau oleh tim DeckLab sebelum ditampilkan
+                            di galeri showcase.</p>
                     </div>
 
                     <!-- Submit -->
@@ -353,7 +370,7 @@
         }
 
         // Close on Escape key
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') closeUploadModal();
         });
 
@@ -370,7 +387,7 @@
                 }
 
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     document.getElementById('imagePreview').src = e.target.result;
                     document.getElementById('fileName').textContent = file.name;
                     document.getElementById('dropZoneDefault').classList.add('hidden');
@@ -431,23 +448,23 @@
                     'Accept': 'application/json',
                 },
             })
-            .then(res => res.json())
-            .then(data => {
-                countEl.textContent = data.likes;
-                btn.dataset.liked = data.liked ? 'true' : 'false';
+                .then(res => res.json())
+                .then(data => {
+                    countEl.textContent = data.likes;
+                    btn.dataset.liked = data.liked ? 'true' : 'false';
 
-                if (data.liked) {
-                    icon.setAttribute('fill', 'currentColor');
-                    icon.setAttribute('stroke', 'none');
-                    btn.classList.add('text-red-500');
-                } else {
-                    icon.setAttribute('fill', 'none');
-                    icon.setAttribute('stroke', 'currentColor');
-                    btn.classList.remove('text-red-500');
-                }
-            })
-            .catch(err => console.error('Like error:', err))
-            .finally(() => btn.dataset.loading = 'false');
+                    if (data.liked) {
+                        icon.setAttribute('fill', 'currentColor');
+                        icon.setAttribute('stroke', 'none');
+                        btn.classList.add('text-red-500');
+                    } else {
+                        icon.setAttribute('fill', 'none');
+                        icon.setAttribute('stroke', 'currentColor');
+                        btn.classList.remove('text-red-500');
+                    }
+                })
+                .catch(err => console.error('Like error:', err))
+                .finally(() => btn.dataset.loading = 'false');
         }
 
         // === Filter ===

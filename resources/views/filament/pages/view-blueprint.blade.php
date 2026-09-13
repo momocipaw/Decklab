@@ -40,6 +40,25 @@
     .bp-badge-err  { background:#fef2f2; color:#dc2626; border-color:#fecaca; }
     .bp-badge-info { background:#eff6ff; color:#2563eb; border-color:#bfdbfe; }
     .bp-badge-gray { background:#f8fafc; color:#64748b; border-color:#e2e8f0; }
+
+    .bp-dl-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .375rem;
+        margin-top: .5rem;
+        padding: .35rem .875rem;
+        background: #0f172a;
+        color: #fff;
+        font-size: .7rem;
+        font-weight: 600;
+        letter-spacing: .04em;
+        border-radius: 2rem;
+        text-decoration: none;
+        transition: background .15s, transform .1s;
+        width: fit-content;
+    }
+    .bp-dl-btn:hover { background: #1e3a5f; transform: translateY(-1px); }
+    .bp-dl-btn svg { width: .85rem !important; height: .85rem !important; flex-shrink: 0; }
 </style>
 
 <div class="bp-card">
@@ -222,10 +241,22 @@
                             <x-heroicon-o-photo class="w-3 h-3" /> Design Image
                         </p>
                         @if($hasImage)
+                            @php
+                                $cleanPath   = ltrim($imagePath, '/');
+                                $imageUrl    = asset('storage/' . $cleanPath);
+                                $downloadUrl = route('admin.design-image.download', ['path' => $cleanPath]);
+                                $fileName    = basename($cleanPath);
+                            @endphp
                             <div class="bp-img-box" style="padding:0;">
-                                <img src="{{ asset('storage/' . ltrim($imagePath, '/')) }}" alt="Design"
+                                <img src="{{ $imageUrl }}" alt="Design"
                                      onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:white;\'><svg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' fill=\'none\' viewBox=\'0 0 24 24\' stroke=\'currentColor\' stroke-width=\'2\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' d=\'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\'/></svg><p style=\'font-size:.75rem;margin-top:.25rem\'>Uploaded</p></div>';">
                             </div>
+                            <a href="{{ $downloadUrl }}" class="bp-dl-btn" title="Download design image">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                                </svg>
+                                Download
+                            </a>
                         @else
                             <div class="bp-box" style="height:7.5rem; justify-content:center;">
                                 <span class="bp-empty">-</span>

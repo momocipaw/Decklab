@@ -24,6 +24,10 @@ class Order extends Model
         'payment_status',
         'shipping_address',
         'shipping_zone',
+        'destination_city_id',
+        'courier',
+        'shipping_service',
+        'shipping_etd',
         'delivery_notes',
     ];
 
@@ -136,5 +140,10 @@ class Order extends Model
     public function latestPayment()
     {
         return $this->hasOne(Payment::class)->latestOfMany();
+    }
+
+    public function complaints()
+    {
+        return $this->hasMany(Complaint::class);
     }
 }

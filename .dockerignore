@@ -1,0 +1,54 @@
+# ============================================================
+# .dockerignore - File yang TIDAK perlu masuk ke Docker image
+# ============================================================
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Node modules (akan di-install ulang di Docker build)
+node_modules
+
+# Vendor (akan di-install ulang di Docker build)
+# vendor  <-- jangan ignore ini jika tidak pakai composer stage
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Documentation
+*.md
+docs/
+erd_*.md
+erd_*.drawio
+
+# IDE & OS files
+.editorconfig
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# Test files
+tests/
+phpunit.xml
+.phpunit.result.cache
+
+# Storage (akan di-mount sebagai volume)
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/app/public/*
+!storage/.gitignore
+
+# Build artifacts
+public/hot
+
+# Docker files (tidak perlu dalam image)
+docker-compose*.yml
+Dockerfile*
+.dockerignore

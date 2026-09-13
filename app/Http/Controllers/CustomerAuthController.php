@@ -47,11 +47,17 @@ class CustomerAuthController extends Controller
      */
     public function showLogin()
     {
+        if (Auth::guard('web')->check() && Auth::guard('web')->user()->isAdmin()) {
+            return redirect()->to('/admin');
+        }
+
         return view('customer.login');
     }
 
     /**
-     * Handle customer login.
+     * Handle unified auto-detect login (admin or customer).
+     *
+     * Tries admin guard first, then customer guard — no role selection needed.
      */
     public function login(Request $request)
     {
@@ -61,15 +67,24 @@ class CustomerAuthController extends Controller
         ]);
 
         $credentials = $request->only('email', 'password');
-        $remember = $request->boolean('remember');
+        $remember    = $request->boolean('remember');
 
+        // 1️⃣  Try admin (web guard) first
+        if (Auth::guard('web')->attempt($credentials, $remember)) {
+            $request->session()->regenerate();
+            session()->forget('url.intended');
+            return redirect()->to('/admin')
+                ->with('success', 'Selamat datang, Admin!');
+        }
+
+        // 2️⃣  Try customer guard
         if (Auth::guard('customer')->attempt($credentials, $remember)) {
             $request->session()->regenerate();
-
             return redirect()->intended(route('home'))
                 ->with('success', 'Selamat datang kembali, ' . Auth::guard('customer')->user()->name . '!');
         }
 
+        // ❌  Both failed
         return back()->withErrors([
             'email' => 'Email atau password salah.',
         ])->onlyInput('email');
